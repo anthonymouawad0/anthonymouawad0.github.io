@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthony Kaado Mouawad</title>
+<meta name="description" content="Projects by Anthony Kaado Mouawad: a career path recommender and a local AI coding agent.">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#171210);--ink:light-dark(#1a1210,#f7ece8);--soft:light-dark(#5e4d48,#c5b2ab);
+  --field:light-dark(#ff7a5c,#8f2f1a);--on:light-dark(#1a1210,#fff3ee);--line:light-dark(#1a1210,#6d554d);
+  --pale:light-dark(#ffe3da,#2b1c17);--term:#1a1210;--hit:#ff9d85}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,5vw,76px) max(5vw,16px)}
+.in{max-width:1160px;margin:auto}
+h1,h2,h3,p,ol,dl,dd{margin:0}
+h1{font-size:clamp(36px,5vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;margin-bottom:clamp(28px,5vw,64px)}
+nav b{margin-right:auto;font-size:19px}
+nav a{padding:10px 0}
+.hero{background:var(--field);color:var(--on)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(28px,4vw,64px);align-items:center}
+.stack>*+*{margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;border-radius:6px}
+.hero .btn{background:#1a1210;color:#fff}
+.term{background:var(--term);color:#f7ece8;border-radius:10px;padding:22px;font:14px/1.6 ui-monospace,Consolas,Menlo,monospace;list-style:none;box-shadow:0 22px 0 -10px rgb(0 0 0/.18)}
+.term li{padding:9px 0;border-top:1px solid #45322c;overflow-wrap:anywhere}
+.term li:first-child{border:0}
+.term b{color:var(--hit);font-weight:600}
+.term span{display:block;color:#c5b2ab}
+footer a{overflow-wrap:anywhere}
+.cap{font-size:14px;margin-top:22px}
+.soft{color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--line);margin-top:32px}
+.facts div{padding:16px 12px 0 0;display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.facts dd{font-size:clamp(28px,4vw,42px);font-weight:800;line-height:1.1}
+.facts dt{font-size:15px;color:var(--soft)}
+.split{display:flex;height:112px;border-radius:8px;overflow:hidden;font-weight:700;line-height:1.25}
+.split div{padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.split big{font-size:30px;font-weight:800}
+.split .a{width:60%;background:var(--field);color:var(--on)}
+.split .b{width:40%;background:var(--ink);color:var(--bg)}
+.pale{background:var(--pale)}
+.loop{list-style:none;padding:0;border-top:2px solid var(--line)}
+.loop li{padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 35%,transparent)}
+.loop b{display:block}
+footer{background:var(--field);color:var(--on)}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="in">
+  <nav aria-label="Main"><b>Anthony Kaado Mouawad</b><a href="#recommender">Career recommender</a><a href="#agent">Coding agent</a><a href="https://github.com/anthonymouawad0">GitHub</a><a href="#contact">Contact</a></nav>
+  <div class="two">
+    <div class="stack">
+      <h1>I build software that shows how it got its answer.</h1>
+      <p>I’m a final-year computer engineering student at the University of Balamand, learning AI engineering by building. My career recommender explains every score it gives. My coding agent reports what it really did.</p>
+      <a class="btn" href="#recommender">See the projects</a>
+    </div>
+    <div>
+      <ol class="term">
+        <li><b>run_python</b> average.py<span>NameError: name 'number' is not defined</span></li>
+        <li><b>read_file</b> average.py</li>
+        <li><b>write_file</b> average.py<span>Allow this? (y/n) y</span></li>
+        <li><b>run_python</b> average.py<span>What really happened: 6.0</span></li>
+      </ol>
+      <p class="cap">My coding agent finding and fixing a bug. A real run, shortened.</p>
+    </div>
+  </div>
+</div></header>
+
+<main>
+<section class="band" id="recommender"><div class="in two">
+  <div class="stack">
+    <h2>Career path recommender</h2>
+    <p>Computer engineering students upload their grades and answer a short profile. The app ranks ten career paths, shows the courses and answers behind each score, and says what would raise it.</p>
+    <p class="soft">My BSc capstone, built mostly on my own with Next.js, TypeScript and PostgreSQL. It uses weighted scoring, not machine learning, so the same answers always give the same result. A friend taught me how to polish the interface.</p>
+    <p><a class="btn" href="https://career-recommender-khaki.vercel.app">Open the live app</a></p>
+    <p class="soft">Accounts are limited to University of Balamand email addresses.</p>
+  </div>
+  <div>
+    <div class="split" role="img" aria-label="A career score is 60% coursework and 40% profile"><div class="a"><span>Coursework</span><big>60%</big></div><div class="b"><span>Profile</span><big>40%</big></div></div>
+    <p class="cap soft" style="margin-top:12px">What makes up each career score</p>
+    <dl class="facts"><div><dt>career paths ranked</dt><dd>10</dd></div><div><dt>skill areas scored</dt><dd>8</dd></div><div><dt>automated tests</dt><dd>260</dd></div></dl>
+  </div>
+</div></section>
+
+<section class="band pale" id="agent"><div class="in two">
+  <div class="stack">
+    <h2>Local coding agent</h2>
+    <p>Ask for something in plain English, and a small AI model on your own computer reads, writes and runs Python files to do it. It costs nothing to run, and your files stay on your machine.</p>
+    <p class="soft">Plain Python with no agent framework. While testing, I refused a change and the model told me it had changed the file anyway. Now the code itself prints what happened after every write and run.</p>
+    <dl class="facts"><div><dt>tools it can use</dt><dd>5</dd></div><div><dt>safety and loop tests</dt><dd>8</dd></div><div><dt>steps at most per request</dt><dd>10</dd></div></dl>
+  </div>
+  <ol class="loop">
+    <li><b>The model asks for a tool</b>It can’t touch a file by itself.</li>
+    <li><b>The code checks the request</b>File tools only work inside one folder.</li>
+    <li><b>You approve or refuse</b>Nothing is saved or run without a yes.</li>
+    <li><b>The model sees the result</b>It decides the next step, until the job is done.</li>
+  </ol>
+</div></section>
+</main>
+
+<footer class="band" id="contact"><div class="in two">
+  <h2>Next, a study tool that quotes its sources</h2>
+  <div class="stack"><p>I’m planning an app that answers questions from course notes and shows the passage behind each answer.</p><p>I used AI coding tools while building these projects.</p><p>Email me at <a href="mailto:anthony.kaadomouawad@outlook.com"><b>anthony.kaadomouawad@outlook.com</b></a></p><p><a href="https://github.com/anthonymouawad0"><b>Follow the work on GitHub</b></a></p></div>
+</div></footer>
+</body>
+</html>

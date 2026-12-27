@@ -5,94 +5,122 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anthony Kaado Mouawad</title>
 <meta name="description" content="Projects by Anthony Kaado Mouawad: a career path recommender and a local AI coding agent.">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232340ff'/><circle cx='16' cy='16' r='8' fill='none' stroke='%23ffe14d' stroke-width='5'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gabarito:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
-  --bg:light-dark(#fff,#171210);--ink:light-dark(#1a1210,#f7ece8);--soft:light-dark(#5e4d48,#c5b2ab);
-  --field:light-dark(#ff7a5c,#8f2f1a);--on:light-dark(#1a1210,#fff3ee);--line:light-dark(#1a1210,#6d554d);
-  --pale:light-dark(#ffe3da,#2b1c17);--term:#1a1210;--hit:#ff9d85}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--blue:#2340ff;--deep:#0d1670;--sun:#ffe14d;--pink:#ffc9e5;--ink:#0b0f33;--soft:#4a4f78}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(36px,5vw,76px) max(5vw,16px)}
-.in{max-width:1160px;margin:auto}
-h1,h2,h3,p,ol,dl,dd{margin:0}
-h1{font-size:clamp(36px,5vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
-h2{font-size:clamp(30px,4vw,44px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(48px,7vw,104px) max(5vw,18px);position:relative;overflow:hidden}
+.in{max-width:1160px;margin:auto;position:relative}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0;padding:0}
+h1,h2{font-family:Gabarito,Figtree,sans-serif;font-weight:800;line-height:1.03;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(42px,6vw,74px)}
+h2{font-size:clamp(34px,4.6vw,56px)}
 a{color:inherit;text-underline-offset:4px}
-a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;margin-bottom:clamp(28px,5vw,64px)}
-nav b{margin-right:auto;font-size:19px}
-nav a{padding:10px 0}
-.hero{background:var(--field);color:var(--on)}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(28px,4vw,64px);align-items:center}
-.stack>*+*{margin-top:20px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;border-radius:6px}
-.hero .btn{background:#1a1210;color:#fff}
-.term{background:var(--term);color:#f7ece8;border-radius:10px;padding:22px;font:14px/1.6 ui-monospace,Consolas,Menlo,monospace;list-style:none;box-shadow:0 22px 0 -10px rgb(0 0 0/.18)}
-.term li{padding:9px 0;border-top:1px solid #45322c;overflow-wrap:anywhere}
-.term li:first-child{border:0}
-.term b{color:var(--hit);font-weight:600}
-.term span{display:block;color:#c5b2ab}
-footer a{overflow-wrap:anywhere}
-.cap{font-size:14px;margin-top:22px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:3px;box-shadow:0 0 0 7px var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(36px,5vw,72px);align-items:center}
+.gap>*+*{margin-top:20px}
 .soft{color:var(--soft)}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--line);margin-top:32px}
-.facts div{padding:16px 12px 0 0;display:flex;flex-direction:column-reverse;justify-content:flex-end}
-.facts dd{font-size:clamp(28px,4vw,42px);font-weight:800;line-height:1.1}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none}
+
+.hero{background:var(--blue);color:#fff;padding-top:26px}
+.ring{position:absolute;right:-190px;top:-150px;width:640px;max-width:none;animation:turn 40s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:clamp(36px,6vw,84px)}
+nav b{margin-right:auto;font-size:19px}
+nav a{padding:11px 0;font-weight:600}
+nav a{background:var(--deep);padding:10px 18px;border-radius:99px;text-decoration:none}
+nav a:hover{background:var(--ink)}
+.hero .btn{background:var(--sun);color:var(--ink)}
+
+.term{background:var(--ink);border-radius:16px;box-shadow:12px 12px 0 var(--deep);overflow:hidden}
+.bar{display:flex;gap:7px;align-items:center;padding:13px 18px;background:#1a2057;font-size:14px;color:#c9cdf5}
+.bar i{width:11px;height:11px;border-radius:50%;background:var(--pink)}
+.bar i+i{background:var(--sun)}.bar span{margin-left:8px}
+.log{height:288px;overflow-y:auto;padding:16px 18px;font:14px/1.6 ui-monospace,Consolas,Menlo,monospace;color:#e8eaff;overflow-wrap:anywhere}
+.log p+p{margin-top:9px}
+.log .t{color:var(--sun);font-weight:700}.log .c{white-space:pre-wrap;color:#b9bff0;border-left:2px solid #4a55c0;padding-left:12px}
+.log .bad{color:#ffb0c8}.log .ok{color:#fff;font-weight:700}
+.ask{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 18px;background:#1a2057;min-height:76px}
+.ask span{margin-right:auto;font-weight:600}
+button{font:700 16px Figtree,sans-serif;min-height:48px;padding:0 20px;border:0;border-radius:99px;cursor:pointer;background:var(--sun);color:var(--ink)}
+button.no{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #7480e8}
+.cap{font-size:15px;margin-top:26px}
+
+.calc{background:var(--sun);border-radius:22px;padding:clamp(22px,3vw,36px)}
+.score{display:flex;align-items:baseline;gap:12px}
+.score output{font:800 clamp(72px,10vw,118px)/.95 Gabarito,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.mix{display:flex;height:30px;border-radius:99px;overflow:hidden;background:#fff;margin:18px 0 24px}
+.mix div:first-child{background:var(--blue)}.mix div:last-child{background:#e0389a}
+label{display:flex;justify-content:space-between;font-weight:700;margin-top:12px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--blue);cursor:pointer}
+#p{accent-color:#c41f7f}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.facts dd{font:800 clamp(30px,4vw,44px)/1.1 Gabarito,sans-serif}
 .facts dt{font-size:15px;color:var(--soft)}
-.split{display:flex;height:112px;border-radius:8px;overflow:hidden;font-weight:700;line-height:1.25}
-.split div{padding:16px;display:flex;flex-direction:column;justify-content:space-between}
-.split big{font-size:30px;font-weight:800}
-.split .a{width:60%;background:var(--field);color:var(--on)}
-.split .b{width:40%;background:var(--ink);color:var(--bg)}
-.pale{background:var(--pale)}
-.loop{list-style:none;padding:0;border-top:2px solid var(--line)}
-.loop li{padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 35%,transparent)}
-.loop b{display:block}
-footer{background:var(--field);color:var(--on)}
+
+.pink{background:var(--pink)}
+.pink .soft,.pink .facts dt{color:#4b3158}
+.loop{list-style:none;display:grid;gap:12px}
+.loop li{background:#fff;border-radius:16px;padding:17px 22px}
+.loop li:nth-child(even){margin-left:clamp(16px,6vw,64px);background:var(--blue);color:#fff}
+.loop li:nth-child(odd){margin-right:clamp(16px,6vw,64px)}
+.loop b{display:block;font-size:19px}
+footer{background:var(--ink);color:#fff}
+footer .in>*{position:relative}
+footer a{overflow-wrap:anywhere}
+.mail{font:700 clamp(19px,2.6vw,27px)/1.3 Figtree,sans-serif;color:var(--sun)}
+@media(max-width:899px){.ring{display:none}nav b{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.ring{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="band hero"><div class="in">
-  <nav aria-label="Main"><b>Anthony Kaado Mouawad</b><a href="#recommender">Career recommender</a><a href="#agent">Coding agent</a><a href="https://github.com/anthonymouawad0">GitHub</a><a href="#contact">Contact</a></nav>
+<header class="band hero">
+  <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#ffe14d" stroke-width="30"><path d="M100 25a75 75 0 0 1 65 112"/><path d="M152 154a75 75 0 0 1-104 0" stroke="#ffc9e5"/><path d="M35 137a75 75 0 0 1 48-110" /></g></svg>
+  <div class="in">
+  <nav aria-label="Main"><b>Anthony Kaado Mouawad</b><a href="#recommender">Recommender</a><a href="#agent">Agent</a><a href="#contact">Contact</a></nav>
   <div class="two">
-    <div class="stack">
+    <div class="gap">
       <h1>I build software that shows how it got its answer.</h1>
       <p>I’m a final-year computer engineering student at the University of Balamand, learning AI engineering by building. My career recommender explains every score it gives. My coding agent reports what it really did.</p>
       <a class="btn" href="#recommender">See the projects</a>
     </div>
     <div>
-      <ol class="term">
-        <li><b>run_python</b> average.py<span>NameError: name 'number' is not defined</span></li>
-        <li><b>read_file</b> average.py</li>
-        <li><b>write_file</b> average.py<span>Allow this? (y/n) y</span></li>
-        <li><b>run_python</b> average.py<span>What really happened: 6.0</span></li>
-      </ol>
-      <p class="cap">My coding agent finding and fixing a bug. A real run, shortened.</p>
+      <div class="term">
+        <div class="bar"><i></i><i></i><span>coding agent</span></div>
+        <div class="log" id="log" role="log" tabindex="0" aria-label="Coding agent run"></div>
+        <div class="ask" id="ask"></div>
+      </div>
+      <p class="cap">You’re in charge: approve each step and watch my agent fix a bug. This replays a real run.</p>
     </div>
   </div>
 </div></header>
 
 <main>
 <section class="band" id="recommender"><div class="in two">
-  <div class="stack">
+  <div class="gap">
     <h2>Career path recommender</h2>
     <p>Computer engineering students upload their grades and answer a short profile. The app ranks ten career paths, shows the courses and answers behind each score, and says what would raise it.</p>
     <p class="soft">My BSc capstone, built mostly on my own with Next.js, TypeScript and PostgreSQL. It uses weighted scoring, not machine learning, so the same answers always give the same result. A friend taught me how to polish the interface.</p>
-    <p><a class="btn" href="https://career-recommender-khaki.vercel.app">Open the live app</a></p>
-    <p class="soft">Accounts are limited to University of Balamand email addresses.</p>
-  </div>
-  <div>
-    <div class="split" role="img" aria-label="A career score is 60% coursework and 40% profile"><div class="a"><span>Coursework</span><big>60%</big></div><div class="b"><span>Profile</span><big>40%</big></div></div>
-    <p class="cap soft" style="margin-top:12px">What makes up each career score</p>
     <dl class="facts"><div><dt>career paths ranked</dt><dd>10</dd></div><div><dt>skill areas scored</dt><dd>8</dd></div><div><dt>automated tests</dt><dd>260</dd></div></dl>
+    <p><a class="btn" href="https://career-recommender-khaki.vercel.app">Open the live app</a></p>
+    <p class="soft">Accounts are limited to University of Balamand email addresses, so here’s the core idea to try.</p>
+  </div>
+  <div class="calc">
+    <div class="score"><output id="s" for="c p">74</output><b>career score</b></div>
+    <div class="mix" aria-hidden="true"><div id="mc"></div><div id="mp"></div></div>
+    <label for="c"><span>Coursework, counts for 60%</span><span id="cv"></span></label><input type="range" id="c" min="0" max="100" value="80">
+    <label for="p"><span>Profile, counts for 40%</span><span id="pv"></span></label><input type="range" id="p" min="0" max="100" value="65">
+    <p style="margin-top:14px" id="sum"></p>
+    <p class="cap" style="margin-top:8px">A simplified version with sample numbers. The app works out both parts from eight skill areas.</p>
   </div>
 </div></section>
 
-<section class="band pale" id="agent"><div class="in two">
-  <div class="stack">
+<section class="band pink" id="agent"><div class="in two">
+  <div class="gap">
     <h2>Local coding agent</h2>
     <p>Ask for something in plain English, and a small AI model on your own computer reads, writes and runs Python files to do it. It costs nothing to run, and your files stay on your machine.</p>
     <p class="soft">Plain Python with no agent framework. While testing, I refused a change and the model told me it had changed the file anyway. Now the code itself prints what happened after every write and run.</p>
@@ -108,8 +136,75 @@ footer{background:var(--field);color:var(--on)}
 </main>
 
 <footer class="band" id="contact"><div class="in two">
-  <h2>Next, a study tool that quotes its sources</h2>
-  <div class="stack"><p>I’m planning an app that answers questions from course notes and shows the passage behind each answer.</p><p>I used AI coding tools while building these projects.</p><p>Email me at <a href="mailto:anthony.kaadomouawad@outlook.com"><b>anthony.kaadomouawad@outlook.com</b></a></p><p><a href="https://github.com/anthonymouawad0"><b>Follow the work on GitHub</b></a></p></div>
+  <div class="gap"><h2>Next, a study tool that quotes its sources</h2><p>I’m planning an app that answers questions from course notes and shows the passage behind each answer.</p></div>
+  <div class="gap"><p>Get in touch</p><p class="mail"><a href="mailto:anthony.kaadomouawad@outlook.com">anthony.kaadomouawad@outlook.com</a></p><p><a href="https://github.com/anthonymouawad0"><b>GitHub</b></a></p><p>I used AI coding tools while building these projects.</p></div>
 </div></footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+
+  // Replay of a real run of the coding agent.
+  const broken = "numbers = [4, 8, 6]\nprint(sum(numbers) / len(number))";
+  const fixed = broken.replace("len(number)", "len(numbers)");
+  const steps = [
+    { tool: "run_python", code: broken, ask: "Run this file?", yes: "NameError: name 'number' is not defined", kind: "bad", no: "The person said no. The file was not run." },
+    { tool: "read_file" },
+    { tool: "write_file", code: fixed, ask: "Allow this change?", yes: "Saved average.py", kind: "ok", no: "The person said no. Nothing was changed." },
+    { tool: "run_python", code: fixed, ask: "Run it again?", yes: "6.0", kind: "ok", no: "The person said no. The file was not run." },
+  ];
+  let at = 0;
+
+  const line = (text, kind = "") => {
+    const p = document.createElement("p");
+    p.className = kind;
+    p.textContent = text;
+    $("log").append(p);
+    $("log").scrollTop = $("log").scrollHeight;
+  };
+  const controls = (text, buttons) => {
+    const had = $("ask").contains(document.activeElement);
+    const label = document.createElement("span");
+    label.textContent = text;
+    $("ask").replaceChildren(label, ...buttons.map(([name, act, cls]) => {
+      const b = document.createElement("button");
+      b.textContent = name;
+      b.className = cls || "";
+      b.onclick = act;
+      return b;
+    }));
+    if (had) $("ask").querySelector("button").focus({ preventScroll: true });
+  };
+  const again = ["Start again", () => start()];
+
+  const show = () => {
+    const step = steps[at];
+    if (!step) {
+      line("Agent: I've fixed the typo in average.py. The output is now 6.0.");
+      return controls("Bug fixed.", [again]);
+    }
+    line(`[step ${at + 1}] ${step.tool} average.py`, "t");
+    if (!step.ask) { at++; return show(); }
+    line(step.code, "c");
+    controls(step.ask, [
+      ["Yes", () => { line("What really happened: " + step.yes, step.kind); at++; show(); }],
+      ["No", () => { line("What really happened: " + step.no, "ok"); controls("You refused, so the agent stopped.", [again]); }, "no"],
+    ]);
+  };
+  const start = () => { at = 0; $("log").replaceChildren(); line("You: try to run it now"); show(); };
+  start();
+
+  // The recommender's 60/40 score.
+  const score = () => {
+    const c = +$("c").value, p = +$("p").value, a = c * 0.6, b = p * 0.4;
+    $("s").value = Math.round(a + b);
+    $("cv").textContent = c; $("pv").textContent = p;
+    $("mc").style.width = a + "%"; $("mp").style.width = b + "%";
+    $("sum").textContent = `${c} × 0.6 + ${p} × 0.4 = ${(a + b).toFixed(1)}`;
+  };
+  $("c").oninput = $("p").oninput = score;
+  score();
+}
+</script>
 </body>
 </html>
